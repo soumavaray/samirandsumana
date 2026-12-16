@@ -185,3 +185,47 @@ function animateConfetti() {
 animateConfetti();
 
 document.getElementById('celebrate-btn').addEventListener('click', launchConfetti);
+
+// 5. Guest Wishes Wall (Persists after refresh using localStorage)
+const wishForm = document.getElementById('wish-form');
+const wishesList = document.getElementById('wishes-list');
+const STORAGE_KEY = 'samir_sumana_wishes';
+
+// Helper to render a single wish card
+function renderWish(name, message) {
+  const item = document.createElement('div');
+  item.className = 'wish-item';
+  const strong = document.createElement('strong');
+  strong.textContent = name;
+  const p = document.createElement('p');
+  p.textContent = message;
+  item.append(strong, p);
+  wishesList.prepend(item);
+}
+
+// Load saved wishes when the page opens/refreshes
+const savedWishes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+savedWishes.forEach(w => renderWish(w.name, w.message));
+
+wishForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('sender-name').value.trim();
+  const message = document.getElementById('wish-text').value.trim();
+  if (!name || !message) return;
+
+  // 1. Display on page
+  renderWish(name, message);
+
+  // 2. Save to browser storage so it survives refresh
+  savedWishes.push({ name, message });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(savedWishes));
+
+  // 3. Send via Web3Forms if access key is configured
+  const formData = new FormData(wishForm);
+  if (formData.get('access_key') !== 'YOUR_WEB3FORMS_ACCESS_KEY') {
+    fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });
+  }
+
+  wishForm.reset();
+  launchConfetti();
+});
