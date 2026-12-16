@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samir &amp; Sumana | Happy 1st Anniversary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Welcome Entrance Curtain -->
+  <div id="welcome-overlay" class="overlay">
+    <div class="overlay-card">
+      <p class="overlay-sub">16 • 12 • 2025 — 16 • 12 • 2026</p>
+      <h1 class="script-title">Samir &amp; Sumana</h1>
+      <p>Celebrating 1 Magical Year of Marriage</p>
+      <button id="enter-btn" class="glow-btn">✨ Open Celebration ✨</button>
+    </div>
+  </div>
+
+  <!-- Particle Effects Canvas & Container -->
+  <canvas id="confetti-canvas"></canvas>
+  <div id="particles-container"></div>
+
+  <!-- Background Audio -->
+  <audio id="bg-music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Controls -->
+  <div class="top-controls">
+    <button id="music-btn" class="pill-btn">⏸ Pause Music</button>
+    <button id="celebrate-btn" class="pill-btn">🎉 Celebrate</button>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="date-pill">16th December 2025 • 1st Anniversary</div>
+    <h1 class="script-title main-heading">Happy 1st Anniversary,<br>Samir &amp; Sumana!</h1>
+    <p class="subtitle">365 days of love, laughter, and building a lifetime of beautiful memories together.</p>
+
+    <!-- Live Time Together Grid -->
+    <div class="timer-grid">
+      <div class="time-box"><span id="days">365</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>Minutes</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>Seconds</small></div>
+    </div>
+  </header>
+
+  <!-- Video Showcase -->
+  <section class="section">
+    <h2 class="section-title">Samir &amp; Sumana in Motion</h2>
+    <p class="section-desc">Press play to relive your favorite moments</p>
+    <div class="glass-card video-wrapper">
+      <video id="anniversary-video" controls playsinline poster="pic1.jpg">
+        <source src="video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+
+  <!-- 10 Interactive 3D Flip Photo Cards -->
+  <section class="section">
+    <h2 class="section-title">10 Cherished Moments</h2>
+    <p class="section-desc">Tap any photo card to reveal a memory note</p>
+    <div class="flip-grid" id="photo-grid"></div>
+  </section>
+
+  <!-- 3D Interactive Envelope -->
+  <section class="section">
+    <h2 class="section-title">A Letter For You Both</h2>
+    <div class="envelope-stage">
+      <div class="envelope" id="envelope" onclick="toggleEnvelope()">
+        <div class="flap"></div>
+        <div class="letter">
+          <h3>Dearest Samir &amp; Sumana,</h3>
+          <p>
+            Happy 1st Wedding Anniversary! Watching the two of you build such a warm, joyful life over this past year has been a true blessing. May your bond grow stronger and sweeter with every passing year.
+          </p>
+          <span class="sign-off">With endless love ❤️</span>
+        </div>
+        <div class="pocket"><span>💌 Tap to Open Letter</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Wishes Wall -->
+  <section class="section">
+    <h2 class="section-title">Wishes for Samir &amp; Sumana</h2>
+    <div class="glass-card wish-box">
+      <form id="wish-form">
+        <!-- Optional: Paste your Web3Forms key below to receive wishes via email -->
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+        <input type="text" id="sender-name" name="name" placeholder="Your Name" required>
+        <textarea id="wish-text" name="message" rows="3" placeholder="Write a warm anniversary wish for Samir & Sumana..." required></textarea>
+        <button type="submit" class="glow-btn">Post Anniversary Wish 🥂</button>
+      </form>
+      <div id="wishes-list" class="wishes-list">
+        <div class="wish-item">
+          <strong>Family &amp; Loved Ones</strong>
+          <p>Happy 1st Anniversary Samir &amp; Sumana! Wishing you both a lifetime of happiness, health, and endless adventures together! 🥂✨</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-lightbox">&times;</span>
+    <img id="lightbox-img" src="" alt="Full Memory">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
