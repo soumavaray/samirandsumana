@@ -57,7 +57,7 @@ function updateTimer() {
 setInterval(updateTimer, 1000);
 updateTimer();
 
-// 3. Generate 10 Flip Cards for Samir & Sumana
+// 3. Generate 10 Flip Cards for Samir & Sumana (with your exact image names)
 const memories = [
   { img: 'pic (3).JPG', title: 'The Beginning', note: 'Where Samir & Sumana officially started forever on 16.12.2025.' },
   { img: 'pic (2).JPG', title: 'Pure Joy', note: 'Smiles that light up every room you both walk into.' },
@@ -107,9 +107,29 @@ function toggleEnvelope() {
   document.getElementById('envelope').classList.toggle('open');
 }
 
-// 5. Guest Wishes Wall
+// 5. Guest Wishes Wall (Persists after refresh using localStorage)
 const wishForm = document.getElementById('wish-form');
 const wishesList = document.getElementById('wishes-list');
+const STORAGE_KEY = 'samir_sumana_wishes';
+
+function renderWish(name, message) {
+  const item = document.createElement('div');
+  item.className = 'wish-item';
+  const strong = document.createElement('strong');
+  strong.textContent = name;
+  const p = document.createElement('p');
+  p.textContent = message;
+  item.append(strong, p);
+  wishesList.prepend(item);
+}
+
+let savedWishes = [];
+try {
+  savedWishes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  savedWishes.forEach(w => renderWish(w.name, w.message));
+} catch (err) {
+  console.warn('Local storage unavailable:', err);
+}
 
 wishForm.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -117,11 +137,16 @@ wishForm.addEventListener('submit', async (e) => {
   const message = document.getElementById('wish-text').value.trim();
   if (!name || !message) return;
 
-  const item = document.createElement('div');
-  item.className = 'wish-item';
-  item.innerHTML = `<strong>${name}</strong><p>${message}</p>`;
-  wishesList.prepend(item);
+  // 1. Display on page
+  renderWish(name, message);
 
+  // 2. Save to browser storage so it survives refresh
+  try {
+    savedWishes.push({ name, message });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedWishes));
+  } catch (err) {}
+
+  // 3. Send via Web3Forms if access key is configured
   const formData = new FormData(wishForm);
   if (formData.get('access_key') !== 'YOUR_WEB3FORMS_ACCESS_KEY') {
     fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });
@@ -185,47 +210,3 @@ function animateConfetti() {
 animateConfetti();
 
 document.getElementById('celebrate-btn').addEventListener('click', launchConfetti);
-
-// 5. Guest Wishes Wall (Persists after refresh using localStorage)
-const wishForm = document.getElementById('wish-form');
-const wishesList = document.getElementById('wishes-list');
-const STORAGE_KEY = 'samir_sumana_wishes';
-
-// Helper to render a single wish card
-function renderWish(name, message) {
-  const item = document.createElement('div');
-  item.className = 'wish-item';
-  const strong = document.createElement('strong');
-  strong.textContent = name;
-  const p = document.createElement('p');
-  p.textContent = message;
-  item.append(strong, p);
-  wishesList.prepend(item);
-}
-
-// Load saved wishes when the page opens/refreshes
-const savedWishes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-savedWishes.forEach(w => renderWish(w.name, w.message));
-
-wishForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const name = document.getElementById('sender-name').value.trim();
-  const message = document.getElementById('wish-text').value.trim();
-  if (!name || !message) return;
-
-  // 1. Display on page
-  renderWish(name, message);
-
-  // 2. Save to browser storage so it survives refresh
-  savedWishes.push({ name, message });
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(savedWishes));
-
-  // 3. Send via Web3Forms if access key is configured
-  const formData = new FormData(wishForm);
-  if (formData.get('access_key') !== 'YOUR_WEB3FORMS_ACCESS_KEY') {
-    fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });
-  }
-
-  wishForm.reset();
-  launchConfetti();
-});
